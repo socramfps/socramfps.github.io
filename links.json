@@ -1,0 +1,23 @@
+{
+  "canal": "UCB2suVBtAY9dPieEHSGipFA",
+  "endereco": "https://socramfps.github.io",
+  "doacao": {
+    "titulo": "Faça sua doação e mande uma mensagem",
+    "detalhe": "Pix pelo LivePix",
+    "link": "https://livepix.gg/socramfps1"
+  },
+  "ouro": {
+    "loja": "Wings Store",
+    "link": "https://www.wngstore.com",
+    "cupom": "SOCRAMFPS"
+  },
+  "redes": [
+    { "icone": "youtube", "nome": "YouTube", "detalhe": "Socramfps", "link": "https://www.youtube.com/@socramfps1" },
+    { "icone": "tiktok", "nome": "TikTok", "detalhe": "@socramfps1", "link": "https://www.tiktok.com/@socramfps1" },
+    { "icone": "instagram", "nome": "Instagram", "detalhe": "@socramfps1", "link": "https://www.instagram.com/socramfps1" },
+    { "icone": "discord", "nome": "Discord", "detalhe": "Entrar no servidor", "link": "https://discord.gg/TQ2pXamFKS" },
+    { "icone": "whatsapp", "nome": "WhatsApp", "detalhe": "Entrar no canal", "link": "https://whatsapp.com/channel/0029VbAlg7x8kyyMbiOnWN1O" }
+  ],
+  "contato": "socramcontact@gmail.com",
+  "salve": { "nome": "Pinga Importados", "link": "https://www.instagram.com/pinga.fps" }
+}
