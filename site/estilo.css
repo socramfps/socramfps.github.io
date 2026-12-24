@@ -25,6 +25,9 @@ ul { list-style: none; padding: 0; }
 
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Cada texto vem nos dois idiomas; aparece só o da página */
+html[lang="es"] [lang="pt-BR"], html[lang="pt-BR"] [lang="es"] { display: none; }
+
 /* Palavras na fonte Muro Slant, usadas como molde para poder pintar de qualquer cor */
 .letreiro {
   display: block;
@@ -34,35 +37,15 @@ ul { list-style: none; padding: 0; }
 }
 
 /* ---------- cena do topo ---------- */
-.cena {
-  position: relative;
-  height: 296px;
-  overflow: hidden;
-  background: url(arte/rua.webp) 22% 20% / auto 150%;
-}
-.cena::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at 68% 42%, rgb(0 160 255 / .85), rgb(0 120 255 / .3) 38%, transparent 66%);
-}
+.cena { position: relative; height: 296px; overflow: hidden; background: var(--noite); }
 .cena::after {
   content: "";
-  position: absolute; inset: auto 0 0; height: 45%;
-  background: linear-gradient(transparent, var(--noite));
+  position: absolute; inset: auto 0 0; height: 32%;
+  background: linear-gradient(transparent, var(--noite) 92%);
 }
-.simbolo {
-  position: absolute; right: -34px; top: 4px; width: 226px;
-  filter: drop-shadow(0 0 22px var(--neon));
-  animation: acender 1.1s steps(1) both;
-}
-.socram { position: absolute; left: 50%; top: 8px; width: 430px; max-width: none; margin-left: -186px; }
+.socram { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.socram::-webkit-media-controls { display: none !important; }
 h1 { position: absolute; z-index: 1; left: 8px; bottom: 6px; width: 214px; }
-
-@keyframes acender {
-  0%, 22%, 40% { opacity: .12; }
-  14%, 30%, 55%, 100% { opacity: 1; }
-  48% { opacity: .4; }
-}
 
 /* ---------- conteúdo ---------- */
 main { max-width: 560px; margin: 0 auto; padding: 0 var(--margem) 40px; }
@@ -158,14 +141,9 @@ footer a { color: var(--texto); text-decoration: underline; text-underline-offse
 /* Computador: a cena fica parada de um lado e os links correm do outro */
 @media (min-width: 900px) {
   body { display: grid; grid-template-columns: 1fr minmax(480px, 600px); }
-  .cena { position: sticky; top: 0; height: 100vh; background-size: cover; background-position: 20% 50%; }
-  .cena::after { height: 30%; }
-  .simbolo { width: 56%; right: 0; top: 8vh; }
-  .socram { width: min(92vh, 108%); top: auto; bottom: 0; left: 50%; margin-left: 0; transform: translateX(-46%); }
+  .cena { position: sticky; top: 0; height: 100vh; }
   h1 { left: 32px; bottom: 32px; width: min(46%, 380px); }
   main { width: 100%; padding: 32px 32px 56px; }
   .doar { margin-top: 0; }
   .placa .letreiro { height: 60px; }
 }
-
-@media (prefers-reduced-motion: reduce) { .simbolo { animation: none; } }
