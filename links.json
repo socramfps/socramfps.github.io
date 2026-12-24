@@ -3,7 +3,9 @@
   "endereco": "https://socramfps.github.io",
   "doacao": {
     "titulo": "Faça sua doação e mande uma mensagem",
+    "titulo_es": "Haz tu donación y envía un mensaje",
     "detalhe": "Pix pelo LivePix",
+    "detalhe_es": "Pix por LivePix",
     "link": "https://livepix.gg/socramfps1"
   },
   "ouro": {
@@ -12,12 +14,42 @@
     "cupom": "SOCRAMFPS"
   },
   "redes": [
-    { "icone": "youtube", "nome": "YouTube", "detalhe": "Socramfps", "link": "https://www.youtube.com/@socramfps1" },
-    { "icone": "tiktok", "nome": "TikTok", "detalhe": "@socramfps1", "link": "https://www.tiktok.com/@socramfps1" },
-    { "icone": "instagram", "nome": "Instagram", "detalhe": "@socramfps1", "link": "https://www.instagram.com/socramfps1" },
-    { "icone": "discord", "nome": "Discord", "detalhe": "Entrar no servidor", "link": "https://discord.gg/TQ2pXamFKS" },
-    { "icone": "whatsapp", "nome": "WhatsApp", "detalhe": "Entrar no canal", "link": "https://whatsapp.com/channel/0029VbAlg7x8kyyMbiOnWN1O" }
+    {
+      "icone": "youtube",
+      "nome": "YouTube",
+      "detalhe": "Socramfps",
+      "link": "https://www.youtube.com/@socramfps1"
+    },
+    {
+      "icone": "tiktok",
+      "nome": "TikTok",
+      "detalhe": "@socramfps1",
+      "link": "https://www.tiktok.com/@socramfps1"
+    },
+    {
+      "icone": "instagram",
+      "nome": "Instagram",
+      "detalhe": "@socramfps1",
+      "link": "https://www.instagram.com/socramfps1"
+    },
+    {
+      "icone": "discord",
+      "nome": "Discord",
+      "detalhe": "Entrar no servidor",
+      "link": "https://discord.gg/TQ2pXamFKS",
+      "detalhe_es": "Entrar al servidor"
+    },
+    {
+      "icone": "whatsapp",
+      "nome": "WhatsApp",
+      "detalhe": "Entrar no canal",
+      "link": "https://whatsapp.com/channel/0029VbAlg7x8kyyMbiOnWN1O",
+      "detalhe_es": "Entrar al canal"
+    }
   ],
   "contato": "socramcontact@gmail.com",
-  "salve": { "nome": "Pinga Importados", "link": "https://www.instagram.com/pinga.fps" }
+  "salve": {
+    "nome": "Pinga Importados",
+    "link": "https://www.instagram.com/pinga.fps"
+  }
 }

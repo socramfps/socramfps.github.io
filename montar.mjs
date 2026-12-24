@@ -24,6 +24,17 @@ const REGRAS = {
 
 const semXml = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
+// Título em espanhol para os vídeos novos. Se o tradutor falhar, o site mostra o título em português
+// e tenta de novo na próxima vez. Dá para corrigir uma tradução mudando o "es" no videos.json.
+async function traduzir(texto) {
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?langpair=pt-BR|es&q=${encodeURIComponent(texto)}`);
+    const { responseStatus, responseData } = await r.json();
+    if (+responseStatus === 200 && responseData.translatedText) return responseData.translatedText;
+  } catch {}
+  return undefined;
+}
+
 async function buscar() {
   const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${links.canal}`);
   if (!r.ok) throw new Error(`YouTube respondeu ${r.status}`);
@@ -34,13 +45,15 @@ async function buscar() {
     curto: e.includes('youtube.com/shorts/'),
   })).filter((v) => !v.curto && !/\bao vivo\b|\blive\b/i.test(v.titulo)).map(({ curto, ...v }) => v);
 
-  let mudou = false;
+  const antes = JSON.stringify(videos);
   for (const [parte, { quantos, serve }] of Object.entries(REGRAS)) {
     const todos = new Map(videos[parte].map((v) => [v.id, v]));
-    for (const v of novos) if (serve(v.titulo)) todos.set(v.id, v);
+    for (const v of novos) if (serve(v.titulo)) todos.set(v.id, { ...v, es: todos.get(v.id)?.es });
     const lista = [...todos.values()].sort((a, b) => b.data.localeCompare(a.data)).slice(0, quantos);
-    if (JSON.stringify(lista) !== JSON.stringify(videos[parte])) { mudou = true; videos[parte] = lista; }
+    videos[parte] = lista;
+    for (const v of lista) v.es ??= await traduzir(limpar(v.titulo));
   }
+  const mudou = JSON.stringify(videos) !== antes;
   if (mudou) writeFileSync(join(raiz, 'videos.json'), JSON.stringify(videos, null, 2) + '\n');
   console.log(mudou ? 'Vídeos atualizados.' : 'Nenhum vídeo novo para trocar.');
 }
@@ -57,31 +70,36 @@ function limpar(t) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-const mes = (d) => `${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mes = (d) => duas(`${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, `${MESES_ES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`);
+const mesCurto = (d, lista) => `${lista[+d.slice(5, 7) - 1].slice(0, 3)}. ${d.slice(0, 4)}`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// Escreve o texto nos dois idiomas; o estilo mostra só o do celular da pessoa
+const duas = (pt, es) => (!es || es === pt ? pt : `<span lang="pt-BR">${pt}</span><span lang="es">${es}</span>`);
+const nome = (v) => duas(esc(limpar(v.titulo)), v.es && esc(v.es));
 const ver = (v) => `https://www.youtube.com/watch?v=${v.id}`;
 const capa = (v, t = 'mqdefault') => `https://i.ytimg.com/vi/${v.id}/${t}.jpg`;
 const fora = 'target="_blank" rel="noopener"';
 
 /* ---------- pedaços ---------- */
 
-const letreiro = (nome) => {
+const letreiro = (nome, lang = '') => {
   const [w, h] = medidas[nome];
-  return `<span class="letreiro" aria-hidden="true" style="--l:url(arte/t-${nome}.webp);aspect-ratio:${w}/${h}"></span>`;
+  return `<span class="letreiro" aria-hidden="true"${lang && ` lang="${lang}"`} style="--l:url(arte/t-${nome}.webp);aspect-ratio:${w}/${h}"></span>`;
 };
-const titulo = (nome, texto) => `<h2 class="t-${nome}">${letreiro(nome)}<span class="so-leitor">${texto}</span></h2>`;
+const titulo = (nome, pt, es = pt) => `<h2 class="t-${nome}">${medidas[`${nome}-es`] ? letreiro(nome, 'pt-BR') + letreiro(`${nome}-es`, 'es') : letreiro(nome)}<span class="so-leitor">${duas(pt, es)}</span></h2>`;
 
 const placa = (chave, cima, fala) => {
   const v = videos[chave][0];
-  return `<a class="placa placa-${chave}" href="${ver(v)}" ${fora} aria-label="${fala}: ${esc(limpar(v.titulo))}">
-        <span class="cima">${cima}</span>${letreiro(chave)}
+  return `<a class="placa placa-${chave}" href="${ver(v)}" ${fora}>
+        <span class="cima">${cima}</span>${letreiro(chave)}<span class="so-leitor">${fala}: ${nome(v)}</span>
         <img src="${capa(v)}" alt="" width="320" height="180">
-        <span class="quando">Vídeo de ${mes(v.data).slice(0, 3)}. ${v.data.slice(0, 4)}</span>
+        <span class="quando">${duas(`Vídeo de ${mesCurto(v.data, MESES)}`, `Video de ${mesCurto(v.data, MESES_ES)}`)}</span>
       </a>`;
 };
 const linha = (v) => `<li><a href="${ver(v)}" ${fora}>
           <img src="${capa(v)}" alt="" width="320" height="180" loading="lazy">
-          <span><strong>${esc(limpar(v.titulo))}</strong><small>${mes(v.data)}</small></span>
+          <span><strong>${nome(v)}</strong><small>${mes(v.data)}</small></span>
         </a></li>`;
 
 const ICONES = {
@@ -92,7 +110,7 @@ const ICONES = {
   whatsapp: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>',
   livepix: '<path d="M12 21.6 3.1 12.9a5.6 5.6 0 0 1 0-8 5.7 5.7 0 0 1 8 0l.9.9.9-.9a5.7 5.7 0 0 1 8 0 5.6 5.6 0 0 1 0 8z"/>',
 };
-const rede = (r) => `<li><a href="${esc(r.link)}" ${fora}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONES[r.icone]}</svg><span><strong>${esc(r.nome)}</strong><small>${esc(r.detalhe)}</small></span></a></li>`;
+const rede = (r) => `<li><a href="${esc(r.link)}" ${fora}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONES[r.icone]}</svg><span><strong>${esc(r.nome)}</strong><small>${duas(esc(r.detalhe), r.detalhe_es && esc(r.detalhe_es))}</small></span></a></li>`;
 
 /* ---------- página ---------- */
 
@@ -105,6 +123,15 @@ function montar() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Espanhol se o celular estiver em espanhol; senão, português. ?es ou ?pt no link força o idioma.
+(() => {
+  const pedido = ['es', 'pt'].find((l) => new URLSearchParams(location.search).has(l));
+  const doCelular = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+  const l = pedido || doCelular.find((l) => l === 'es' || l === 'pt');
+  document.documentElement.lang = l === 'es' ? 'es' : 'pt-BR';
+})();
+</script>
 <title>Socram: HUD, sensi e loadout de Blood Strike</title>
 <meta name="description" content="Meu HUD, minha sensi, loadouts e dicas de Blood Strike, sempre com o vídeo mais recente. E ouro com o cupom ${esc(ouro.cupom)}.">
 <meta name="theme-color" content="#080a1c">
@@ -120,29 +147,28 @@ function montar() {
 </head>
 <body>
 <header class="cena">
-  <img class="simbolo" src="arte/simbolo.webp" alt="" width="520" height="647">
-  <img class="socram" src="arte/socram.webp" alt="Desenho do Socram de jaqueta preta segurando uma submetralhadora" width="1000" height="1000">
+  <video class="socram" poster="arte/topo.webp" src="arte/topo.mp4" muted loop playsinline preload="none" width="960" height="762" role="img" aria-label="Desenho do Socram de jaqueta preta segurando uma submetralhadora"></video>
   <h1><img src="arte/logo.webp" alt="Socram" width="760" height="334"></h1>
 </header>
 <main>
   <a class="doar" href="${esc(doacao.link)}" ${fora}>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONES.livepix}</svg>
-    <span><strong>${esc(doacao.titulo)}</strong><small>${esc(doacao.detalhe)}</small></span>
+    <span><strong>${duas(esc(doacao.titulo), esc(doacao.titulo_es))}</strong><small>${duas(esc(doacao.detalhe), esc(doacao.detalhe_es))}</small></span>
   </a>
 
   <div class="placas">
-      ${placa('hud', 'Meu', 'Meu HUD')}
-      ${placa('sensi', 'Minha', 'Minha sensibilidade')}
+      ${placa('hud', duas('Meu', 'Mi'), 'HUD')}
+      ${placa('sensi', duas('Minha', 'Mi'), duas('sensibilidade', 'sensibilidad'))}
   </div>
 
   <section class="ouro">
-    ${titulo('ouro', 'Ouro mais barato')}
-    <p>Compre ouro do Blood Strike na ${esc(ouro.loja)} e use o meu cupom.</p>
+    ${titulo('ouro', 'Ouro mais barato', 'Oro más barato')}
+    <p>${duas(`Compre ouro do Blood Strike na ${esc(ouro.loja)} e use o meu cupom.`, `Compra oro de Blood Strike en ${esc(ouro.loja)} y usa mi cupón.`)}</p>
     <div class="cupom">
       <code>${esc(ouro.cupom)}</code>
-      <button type="button" data-cupom="${esc(ouro.cupom)}">Copiar cupom</button>
+      <button type="button" data-cupom="${esc(ouro.cupom)}">${duas('Copiar cupom', 'Copiar cupón')}</button>
     </div>
-    <a class="comprar" href="${esc(ouro.link)}" ${fora}>Comprar na ${esc(ouro.loja)}</a>
+    <a class="comprar" href="${esc(ouro.link)}" ${fora}>${duas(`Comprar na ${esc(ouro.loja)}`, `Comprar en ${esc(ouro.loja)}`)}</a>
     <span class="so-leitor" role="status"></span>
   </section>
 
@@ -154,35 +180,49 @@ function montar() {
   </section>
 
   <section>
-    ${titulo('dicas', 'Dicas')}
+    ${titulo('dicas', 'Dicas', 'Consejos')}
     <ul class="lista">
       ${videos.dicas.map(linha).join('\n      ')}
     </ul>
   </section>
 
   <section>
-    ${titulo('ultimo', 'Último vídeo')}
+    ${titulo('ultimo', 'Último vídeo', 'Último video')}
     <a class="ultimo" href="${ver(ultimo)}" ${fora}>
       <img src="${capa(ultimo, 'maxresdefault')}" alt="" width="1280" height="720" loading="lazy">
-      <strong>${esc(limpar(ultimo.titulo))}</strong>
+      <strong>${nome(ultimo)}</strong>
     </a>
   </section>
 
   <section>
-    ${titulo('redes', 'Me acompanha')}
+    ${titulo('redes', 'Me acompanha', 'Sígueme')}
     <ul class="redes">
       ${links.redes.map(rede).join('\n      ')}
     </ul>
   </section>
 
   <footer>
-    <p>Quer fechar parceria? <a href="mailto:${esc(links.contato)}">${esc(links.contato)}</a></p>
-    <p>Salve para a <a href="${esc(salve.link)}" ${fora}>${esc(salve.nome)}</a>, que já fortaleceu o canal.</p>
+    <p>${duas('Quer fechar parceria?', '¿Quieres ser patrocinador?')} <a href="mailto:${esc(links.contato)}">${esc(links.contato)}</a></p>
+    <p>${duas('Salve para a', 'Saludos a')} <a href="${esc(salve.link)}" ${fora}>${esc(salve.nome)}</a>${duas(', que já fortaleceu o canal.', ', que ya apoyó al canal.')}</p>
+    <p>${duas('<a href="?es" hreflang="es">Ver en español</a>', '<a href="?pt" hreflang="pt-BR">Ver em português</a>')}</p>
   </footer>
 </main>
 <script>
+const es = document.documentElement.lang === 'es';
+if (es) {
+  document.title = 'Socram: HUD, sensi y loadout de Blood Strike';
+  document.querySelector('.socram').setAttribute('aria-label', 'Dibujo de Socram con chaqueta negra y un subfusil en la mano');
+}
+// Animação do topo: só roda enquanto aparece na tela, e fica na imagem parada se a pessoa pediu menos movimento ou economia de dados
+const topo = document.querySelector('.socram');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  let visivel = true;
+  const tocar = () => { if (visivel) topo.play().catch(() => {}); };
+  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; visivel ? tocar() : topo.pause(); }).observe(topo);
+  addEventListener('touchstart', tocar, { once: true, passive: true });
+}
 document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
-  const b = e.currentTarget, texto = b.dataset.cupom;
+  const b = e.currentTarget, texto = b.dataset.cupom, antes = b.dataset.antes ??= b.innerHTML;
   let ok = false;
   try { await navigator.clipboard.writeText(texto); ok = true; } catch {
     // o navegador de dentro do TikTok às vezes bloqueia o jeito novo
@@ -192,9 +232,9 @@ document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
     try { ok = document.execCommand('copy'); } catch {}
     c.remove();
   }
-  b.textContent = ok ? 'Cupom copiado' : 'Segure no cupom para copiar';
+  b.textContent = ok ? (es ? 'Cupón copiado' : 'Cupom copiado') : (es ? 'Mantén presionado el cupón' : 'Segure no cupom para copiar');
   document.querySelector('[role=status]').textContent = b.textContent;
-  setTimeout(() => { b.textContent = 'Copiar cupom'; }, 2500);
+  setTimeout(() => { b.innerHTML = antes; }, 2500);
 });
 </script>
 </body>

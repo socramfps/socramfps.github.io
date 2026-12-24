@@ -1,21 +1,66 @@
 {
   "ultimo": [
-    { "id": "HMfDWInyBYM", "titulo": "O MACHADO EVO mais ABSURDO do BLOOD STRIKE! 🔥", "data": "2026-12-17" }
+    {
+      "id": "HMfDWInyBYM",
+      "titulo": "O MACHADO EVO mais ABSURDO do BLOOD STRIKE! 🔥",
+      "data": "2026-12-17",
+      "es": "El hacha Evo más brutal"
+    }
   ],
   "hud": [
-    { "id": "jyEu45awkqc", "titulo": "A MELHOR HUD de 4 e 5 DEDOS com e sem GIROSCÓPIO no BLOOD STRIKE! 🔥📱 (HUD PERFEITA!)", "data": "2026-09-30" }
+    {
+      "id": "jyEu45awkqc",
+      "titulo": "A MELHOR HUD de 4 e 5 DEDOS com e sem GIROSCÓPIO no BLOOD STRIKE! 🔥📱 (HUD PERFEITA!)",
+      "data": "2026-09-30",
+      "es": "El mejor HUD de 4 y 5 dedos con y sin giroscopio"
+    }
   ],
   "sensi": [
-    { "id": "8LApWUer_0c", "titulo": "A MELHOR SENSIBILIDADE DO BLOOD STRIKE! 🔥 (Melhore a Sua)", "data": "2026-08-12" }
+    {
+      "id": "8LApWUer_0c",
+      "titulo": "A MELHOR SENSIBILIDADE DO BLOOD STRIKE! 🔥 (Melhore a Sua)",
+      "data": "2026-08-12",
+      "es": "La mejor sensibilidad"
+    }
   ],
   "loadout": [
-    { "id": "r-vh7htDw6A", "titulo": "O COMBO dos PRO PLAYERS no BLOOD STRIKE! 🔥 (USE SE QUISER SE TORNAR UM!)", "data": "2026-12-01" },
-    { "id": "q6Uqlea_Wjg", "titulo": "JOGUEI com o COMBO ANTI-PROPLAYERS no BLOOD STRIKE! 🔥 (PROPLAYERS, POR FAVOR, NÃO USEM!)", "data": "2026-11-26" },
-    { "id": "Fgo1O5rPmn0", "titulo": "A BIZON está EXTREMAMENTE FORTE no BLOOD STRIKE! 🔥 (LOADOUT + REVIEW)", "data": "2026-10-29" }
+    {
+      "id": "r-vh7htDw6A",
+      "titulo": "O COMBO dos PRO PLAYERS no BLOOD STRIKE! 🔥 (USE SE QUISER SE TORNAR UM!)",
+      "data": "2026-12-01",
+      "es": "El combo de los pro players"
+    },
+    {
+      "id": "q6Uqlea_Wjg",
+      "titulo": "JOGUEI com o COMBO ANTI-PROPLAYERS no BLOOD STRIKE! 🔥 (PROPLAYERS, POR FAVOR, NÃO USEM!)",
+      "data": "2026-11-26",
+      "es": "Jugué con el combo anti pro players"
+    },
+    {
+      "id": "Fgo1O5rPmn0",
+      "titulo": "A BIZON está EXTREMAMENTE FORTE no BLOOD STRIKE! 🔥 (LOADOUT + REVIEW)",
+      "data": "2026-10-29",
+      "es": "La Bizon está extremadamente fuerte"
+    }
   ],
   "dicas": [
-    { "id": "TeIQsJGIp-M", "titulo": "COMO FAZER a MOVIMENTAÇÃO da ALONDRA dos TIKTOKERS no BLOOD STRIKE! 🔥 (APRENDA AGORA!)", "data": "2026-11-30" },
-    { "id": "AivQT4jEstg", "titulo": "O MELHOR APLICATIVO para TREINAR MIRA no MOBILE! 🎯🔥 (MELHORE sua AIM em QUALQUER JOGO!)", "data": "2026-11-10" },
-    { "id": "9wUIxVWZIlU", "titulo": "COMO TREINAR MIRA no BLOOD STRIKE e MELHORAR sua PRECISÃO! 🎯🔥 (EVOLUA sua AIM!)", "data": "2026-10-31" }
+    {
+      "id": "TeIQsJGIp-M",
+      "titulo": "COMO FAZER a MOVIMENTAÇÃO da ALONDRA dos TIKTOKERS no BLOOD STRIKE! 🔥 (APRENDA AGORA!)",
+      "data": "2026-11-30",
+      "es": "Cómo hacer el movimiento de Alondra de los TikTokers"
+    },
+    {
+      "id": "AivQT4jEstg",
+      "titulo": "O MELHOR APLICATIVO para TREINAR MIRA no MOBILE! 🎯🔥 (MELHORE sua AIM em QUALQUER JOGO!)",
+      "data": "2026-11-10",
+      "es": "La mejor aplicación para entrenar la puntería en el móvil"
+    },
+    {
+      "id": "9wUIxVWZIlU",
+      "titulo": "COMO TREINAR MIRA no BLOOD STRIKE e MELHORAR sua PRECISÃO! 🎯🔥 (EVOLUA sua AIM!)",
+      "data": "2026-10-31",
+      "es": "Cómo entrenar la puntería y mejorar tu precisión"
+    }
   ]
 }
