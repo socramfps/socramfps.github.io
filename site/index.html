@@ -3,15 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-// Espanhol se o celular estiver em espanhol; senão, português. ?es ou ?pt no link força o idioma.
-(() => {
-  const pedido = ['es', 'pt'].find((l) => new URLSearchParams(location.search).has(l));
-  const doCelular = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
-  const l = pedido || doCelular.find((l) => l === 'es' || l === 'pt');
-  document.documentElement.lang = l === 'es' ? 'es' : 'pt-BR';
-})();
-</script>
 <title>Socram: HUD, sensi e loadout de Blood Strike</title>
 <meta name="description" content="Meu HUD, minha sensi, loadouts e dicas de Blood Strike, sempre com o vídeo mais recente. E ouro com o cupom SOCRAMFPS.">
 <meta name="theme-color" content="#080a1c">
@@ -27,36 +18,37 @@
 </head>
 <body>
 <header class="cena">
-  <video class="socram" poster="arte/topo.webp" src="arte/topo.mp4" muted loop playsinline preload="none" width="960" height="762" role="img" aria-label="Desenho do Socram de jaqueta preta segurando uma submetralhadora"></video>
+  <img class="simbolo" src="arte/simbolo.webp" alt="" width="520" height="647">
+  <img class="socram" src="arte/socram.webp" alt="Desenho do Socram de jaqueta preta segurando uma submetralhadora" width="1000" height="1000">
   <h1><img src="arte/logo.webp" alt="Socram" width="760" height="334"></h1>
 </header>
 <main>
   <a class="doar" href="https://livepix.gg/socramfps1" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.6 3.1 12.9a5.6 5.6 0 0 1 0-8 5.7 5.7 0 0 1 8 0l.9.9.9-.9a5.7 5.7 0 0 1 8 0 5.6 5.6 0 0 1 0 8z"/></svg>
-    <span><strong><span lang="pt-BR">Faça sua doação e mande uma mensagem</span><span lang="es">Haz tu donación y envía un mensaje</span></strong><small><span lang="pt-BR">Pix pelo LivePix</span><span lang="es">Pix por LivePix</span></small></span>
+    <span><strong>Faça sua doação e mande uma mensagem</strong><small>Pix pelo LivePix</small></span>
   </a>
 
   <div class="placas">
-      <a class="placa placa-hud" href="https://www.youtube.com/watch?v=jyEu45awkqc" target="_blank" rel="noopener">
-        <span class="cima"><span lang="pt-BR">Meu</span><span lang="es">Mi</span></span><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-hud.webp);aspect-ratio:301/145"></span><span class="so-leitor">HUD: <span lang="pt-BR">A melhor HUD de 4 e 5 dedos com e sem giroscópio</span><span lang="es">El mejor HUD de 4 y 5 dedos con y sin giroscopio</span></span>
+      <a class="placa placa-hud" href="https://www.youtube.com/watch?v=jyEu45awkqc" target="_blank" rel="noopener" aria-label="Meu HUD: A melhor HUD de 4 e 5 dedos com e sem giroscópio">
+        <span class="cima">Meu</span><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-hud.webp);aspect-ratio:301/145"></span>
         <img src="https://i.ytimg.com/vi/jyEu45awkqc/mqdefault.jpg" alt="" width="320" height="180">
-        <span class="quando"><span lang="pt-BR">Vídeo de set. 2026</span><span lang="es">Video de sep. 2026</span></span>
+        <span class="quando">Vídeo de set. 2026</span>
       </a>
-      <a class="placa placa-sensi" href="https://www.youtube.com/watch?v=8LApWUer_0c" target="_blank" rel="noopener">
-        <span class="cima"><span lang="pt-BR">Minha</span><span lang="es">Mi</span></span><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-sensi.webp);aspect-ratio:415/148"></span><span class="so-leitor"><span lang="pt-BR">sensibilidade</span><span lang="es">sensibilidad</span>: <span lang="pt-BR">A melhor sensibilidade</span><span lang="es">La mejor sensibilidad</span></span>
+      <a class="placa placa-sensi" href="https://www.youtube.com/watch?v=8LApWUer_0c" target="_blank" rel="noopener" aria-label="Minha sensibilidade: A melhor sensibilidade">
+        <span class="cima">Minha</span><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-sensi.webp);aspect-ratio:415/148"></span>
         <img src="https://i.ytimg.com/vi/8LApWUer_0c/mqdefault.jpg" alt="" width="320" height="180">
-        <span class="quando"><span lang="pt-BR">Vídeo de ago. 2026</span><span lang="es">Video de ago. 2026</span></span>
+        <span class="quando">Vídeo de ago. 2026</span>
       </a>
   </div>
 
   <section class="ouro">
-    <h2 class="t-ouro"><span class="letreiro" aria-hidden="true" lang="pt-BR" style="--l:url(arte/t-ouro.webp);aspect-ratio:1458/148"></span><span class="letreiro" aria-hidden="true" lang="es" style="--l:url(arte/t-ouro-es.webp);aspect-ratio:1310/177"></span><span class="so-leitor"><span lang="pt-BR">Ouro mais barato</span><span lang="es">Oro más barato</span></span></h2>
-    <p><span lang="pt-BR">Compre ouro do Blood Strike na Wings Store e use o meu cupom.</span><span lang="es">Compra oro de Blood Strike en Wings Store y usa mi cupón.</span></p>
+    <h2 class="t-ouro"><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-ouro.webp);aspect-ratio:1458/148"></span><span class="so-leitor">Ouro mais barato</span></h2>
+    <p>Compre ouro do Blood Strike na Wings Store e use o meu cupom.</p>
     <div class="cupom">
       <code>SOCRAMFPS</code>
-      <button type="button" data-cupom="SOCRAMFPS"><span lang="pt-BR">Copiar cupom</span><span lang="es">Copiar cupón</span></button>
+      <button type="button" data-cupom="SOCRAMFPS">Copiar cupom</button>
     </div>
-    <a class="comprar" href="https://www.wngstore.com" target="_blank" rel="noopener"><span lang="pt-BR">Comprar na Wings Store</span><span lang="es">Comprar en Wings Store</span></a>
+    <a class="comprar" href="https://www.wngstore.com" target="_blank" rel="noopener">Comprar na Wings Store</a>
     <span class="so-leitor" role="status"></span>
   </section>
 
@@ -65,78 +57,64 @@
     <ul class="lista">
       <li><a href="https://www.youtube.com/watch?v=r-vh7htDw6A" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/r-vh7htDw6A/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">O combo dos pro players</span><span lang="es">El combo de los pro players</span></strong><small><span lang="pt-BR">dezembro de 2026</span><span lang="es">diciembre de 2026</span></small></span>
+          <span><strong>O combo dos pro players</strong><small>dezembro de 2026</small></span>
         </a></li>
       <li><a href="https://www.youtube.com/watch?v=q6Uqlea_Wjg" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/q6Uqlea_Wjg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">Joguei com o combo anti-proplayers</span><span lang="es">Jugué con el combo anti pro players</span></strong><small><span lang="pt-BR">novembro de 2026</span><span lang="es">noviembre de 2026</span></small></span>
+          <span><strong>Joguei com o combo anti-proplayers</strong><small>novembro de 2026</small></span>
         </a></li>
       <li><a href="https://www.youtube.com/watch?v=Fgo1O5rPmn0" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/Fgo1O5rPmn0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">A Bizon está extremamente forte</span><span lang="es">La Bizon está extremadamente fuerte</span></strong><small><span lang="pt-BR">outubro de 2026</span><span lang="es">octubre de 2026</span></small></span>
+          <span><strong>A Bizon está extremamente forte</strong><small>outubro de 2026</small></span>
         </a></li>
     </ul>
   </section>
 
   <section>
-    <h2 class="t-dicas"><span class="letreiro" aria-hidden="true" lang="pt-BR" style="--l:url(arte/t-dicas.webp);aspect-ratio:442/148"></span><span class="letreiro" aria-hidden="true" lang="es" style="--l:url(arte/t-dicas-es.webp);aspect-ratio:778/148"></span><span class="so-leitor"><span lang="pt-BR">Dicas</span><span lang="es">Consejos</span></span></h2>
+    <h2 class="t-dicas"><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-dicas.webp);aspect-ratio:442/148"></span><span class="so-leitor">Dicas</span></h2>
     <ul class="lista">
       <li><a href="https://www.youtube.com/watch?v=TeIQsJGIp-M" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/TeIQsJGIp-M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">Como fazer a movimentação da Alondra dos TikTokers</span><span lang="es">Cómo hacer el movimiento de Alondra de los TikTokers</span></strong><small><span lang="pt-BR">novembro de 2026</span><span lang="es">noviembre de 2026</span></small></span>
+          <span><strong>Como fazer a movimentação da Alondra dos TikTokers</strong><small>novembro de 2026</small></span>
         </a></li>
       <li><a href="https://www.youtube.com/watch?v=AivQT4jEstg" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/AivQT4jEstg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">O melhor aplicativo para treinar mira no mobile</span><span lang="es">La mejor aplicación para entrenar la puntería en el móvil</span></strong><small><span lang="pt-BR">novembro de 2026</span><span lang="es">noviembre de 2026</span></small></span>
+          <span><strong>O melhor aplicativo para treinar mira no mobile</strong><small>novembro de 2026</small></span>
         </a></li>
       <li><a href="https://www.youtube.com/watch?v=9wUIxVWZIlU" target="_blank" rel="noopener">
           <img src="https://i.ytimg.com/vi/9wUIxVWZIlU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
-          <span><strong><span lang="pt-BR">Como treinar mira e melhorar sua precisão</span><span lang="es">Cómo entrenar la puntería y mejorar tu precisión</span></strong><small><span lang="pt-BR">outubro de 2026</span><span lang="es">octubre de 2026</span></small></span>
+          <span><strong>Como treinar mira e melhorar sua precisão</strong><small>outubro de 2026</small></span>
         </a></li>
     </ul>
   </section>
 
   <section>
-    <h2 class="t-ultimo"><span class="letreiro" aria-hidden="true" lang="pt-BR" style="--l:url(arte/t-ultimo.webp);aspect-ratio:1022/177"></span><span class="letreiro" aria-hidden="true" lang="es" style="--l:url(arte/t-ultimo-es.webp);aspect-ratio:1022/177"></span><span class="so-leitor"><span lang="pt-BR">Último vídeo</span><span lang="es">Último video</span></span></h2>
+    <h2 class="t-ultimo"><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-ultimo.webp);aspect-ratio:1022/177"></span><span class="so-leitor">Último vídeo</span></h2>
     <a class="ultimo" href="https://www.youtube.com/watch?v=HMfDWInyBYM" target="_blank" rel="noopener">
       <img src="https://i.ytimg.com/vi/HMfDWInyBYM/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
-      <strong><span lang="pt-BR">O machado Evo mais absurdo</span><span lang="es">El hacha Evo más brutal</span></strong>
+      <strong>O machado Evo mais absurdo</strong>
     </a>
   </section>
 
   <section>
-    <h2 class="t-redes"><span class="letreiro" aria-hidden="true" lang="pt-BR" style="--l:url(arte/t-redes.webp);aspect-ratio:1178/148"></span><span class="letreiro" aria-hidden="true" lang="es" style="--l:url(arte/t-redes-es.webp);aspect-ratio:616/177"></span><span class="so-leitor"><span lang="pt-BR">Me acompanha</span><span lang="es">Sígueme</span></span></h2>
+    <h2 class="t-redes"><span class="letreiro" aria-hidden="true" style="--l:url(arte/t-redes.webp);aspect-ratio:1178/148"></span><span class="so-leitor">Me acompanha</span></h2>
     <ul class="redes">
       <li><a href="https://www.youtube.com/@socramfps1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><strong>YouTube</strong><small>Socramfps</small></span></a></li>
       <li><a href="https://www.tiktok.com/@socramfps1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span><strong>TikTok</strong><small>@socramfps1</small></span></a></li>
       <li><a href="https://www.instagram.com/socramfps1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6"/><circle cx="12" cy="12" r="5"/></g><circle cx="17.9" cy="6.1" r="1.5"/></svg><span><strong>Instagram</strong><small>@socramfps1</small></span></a></li>
-      <li><a href="https://discord.gg/TQ2pXamFKS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.771 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></svg><span><strong>Discord</strong><small><span lang="pt-BR">Entrar no servidor</span><span lang="es">Entrar al servidor</span></small></span></a></li>
-      <li><a href="https://whatsapp.com/channel/0029VbAlg7x8kyyMbiOnWN1O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span><strong>WhatsApp</strong><small><span lang="pt-BR">Entrar no canal</span><span lang="es">Entrar al canal</span></small></span></a></li>
+      <li><a href="https://discord.gg/TQ2pXamFKS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.771 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></svg><span><strong>Discord</strong><small>Entrar no servidor</small></span></a></li>
+      <li><a href="https://whatsapp.com/channel/0029VbAlg7x8kyyMbiOnWN1O" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span><strong>WhatsApp</strong><small>Entrar no canal</small></span></a></li>
     </ul>
   </section>
 
   <footer>
-    <p><span lang="pt-BR">Quer fechar parceria?</span><span lang="es">¿Quieres ser patrocinador?</span> <a href="mailto:socramcontact@gmail.com">socramcontact@gmail.com</a></p>
-    <p><span lang="pt-BR">Salve para a</span><span lang="es">Saludos a</span> <a href="https://www.instagram.com/pinga.fps" target="_blank" rel="noopener">Pinga Importados</a><span lang="pt-BR">, que já fortaleceu o canal.</span><span lang="es">, que ya apoyó al canal.</span></p>
-    <p><span lang="pt-BR"><a href="?es" hreflang="es">Ver en español</a></span><span lang="es"><a href="?pt" hreflang="pt-BR">Ver em português</a></span></p>
+    <p>Quer fechar parceria? <a href="mailto:socramcontact@gmail.com">socramcontact@gmail.com</a></p>
+    <p>Salve para a <a href="https://www.instagram.com/pinga.fps" target="_blank" rel="noopener">Pinga Importados</a>, que já fortaleceu o canal.</p>
   </footer>
 </main>
 <script>
-const es = document.documentElement.lang === 'es';
-if (es) {
-  document.title = 'Socram: HUD, sensi y loadout de Blood Strike';
-  document.querySelector('.socram').setAttribute('aria-label', 'Dibujo de Socram con chaqueta negra y un subfusil en la mano');
-}
-// Animação do topo: só roda enquanto aparece na tela, e fica na imagem parada se a pessoa pediu menos movimento ou economia de dados
-const topo = document.querySelector('.socram');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  let visivel = true;
-  const tocar = () => { if (visivel) topo.play().catch(() => {}); };
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; visivel ? tocar() : topo.pause(); }).observe(topo);
-  addEventListener('touchstart', tocar, { once: true, passive: true });
-}
 document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
-  const b = e.currentTarget, texto = b.dataset.cupom, antes = b.dataset.antes ??= b.innerHTML;
+  const b = e.currentTarget, texto = b.dataset.cupom;
   let ok = false;
   try { await navigator.clipboard.writeText(texto); ok = true; } catch {
     // o navegador de dentro do TikTok às vezes bloqueia o jeito novo
@@ -146,9 +124,9 @@ document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
     try { ok = document.execCommand('copy'); } catch {}
     c.remove();
   }
-  b.textContent = ok ? (es ? 'Cupón copiado' : 'Cupom copiado') : (es ? 'Mantén presionado el cupón' : 'Segure no cupom para copiar');
+  b.textContent = ok ? 'Cupom copiado' : 'Segure no cupom para copiar';
   document.querySelector('[role=status]').textContent = b.textContent;
-  setTimeout(() => { b.innerHTML = antes; }, 2500);
+  setTimeout(() => { b.textContent = 'Copiar cupom'; }, 2500);
 });
 </script>
 </body>
