@@ -27,7 +27,7 @@
 </head>
 <body>
 <header class="cena">
-  <picture><source media="(prefers-reduced-motion: reduce)" srcset="arte/topo.webp"><source type="image/avif" srcset="arte/topo-animado.avif"><img class="socram" src="arte/topo-animado.webp" alt="Desenho do Socram de jaqueta preta segurando uma submetralhadora" width="960" height="762"></picture>
+  <picture><source media="(min-width: 900px)" srcset="arte/topo-largo.webp"><img class="socram" src="arte/topo.webp" alt="Desenho do Socram de jaqueta preta segurando uma submetralhadora" width="960" height="762"></picture>
   <h1><img src="arte/logo.webp" alt="Socram" width="760" height="334"></h1>
 </header>
 <main>
@@ -143,5 +143,6 @@ document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
   setTimeout(() => { b.innerHTML = antes; }, 2500);
 });
 </script>
+<script src="topo.js"></script>
 </body>
 </html>
