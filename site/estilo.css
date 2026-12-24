@@ -37,7 +37,8 @@ html[lang="es"] [lang="pt-BR"], html[lang="pt-BR"] [lang="es"] { display: none; 
 }
 
 /* ---------- cena do topo ---------- */
-.cena { position: relative; height: 296px; overflow: hidden; background: var(--noite); }
+/* O topo ignora o toque: sem isso, o navegador do TikTok abre a animação em tela cheia */
+.cena { position: relative; height: 296px; overflow: hidden; background: var(--noite); pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .cena::after {
   content: "";
   position: absolute; inset: auto 0 0; height: 32%;
