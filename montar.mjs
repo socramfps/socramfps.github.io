@@ -147,7 +147,7 @@ function montar() {
 </head>
 <body>
 <header class="cena">
-  <video class="socram" poster="arte/topo.webp" src="arte/topo.mp4" muted loop playsinline preload="none" width="960" height="762" role="img" aria-label="Desenho do Socram de jaqueta preta segurando uma submetralhadora"></video>
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="arte/topo.webp"><source type="image/avif" srcset="arte/topo-animado.avif"><img class="socram" src="arte/topo-animado.webp" alt="Desenho do Socram de jaqueta preta segurando uma submetralhadora" width="960" height="762"></picture>
   <h1><img src="arte/logo.webp" alt="Socram" width="760" height="334"></h1>
 </header>
 <main>
@@ -211,15 +211,7 @@ function montar() {
 const es = document.documentElement.lang === 'es';
 if (es) {
   document.title = 'Socram: HUD, sensi y loadout de Blood Strike';
-  document.querySelector('.socram').setAttribute('aria-label', 'Dibujo de Socram con chaqueta negra y un subfusil en la mano');
-}
-// Animação do topo: só roda enquanto aparece na tela, e fica na imagem parada se a pessoa pediu menos movimento ou economia de dados
-const topo = document.querySelector('.socram');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-  let visivel = true;
-  const tocar = () => { if (visivel) topo.play().catch(() => {}); };
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; visivel ? tocar() : topo.pause(); }).observe(topo);
-  addEventListener('touchstart', tocar, { once: true, passive: true });
+  document.querySelector('.socram').alt = 'Dibujo de Socram con chaqueta negra y un subfusil en la mano';
 }
 document.querySelector('[data-cupom]').addEventListener('click', async (e) => {
   const b = e.currentTarget, texto = b.dataset.cupom, antes = b.dataset.antes ??= b.innerHTML;
