@@ -1,10 +1,10 @@
 {
   "ultimo": [
     {
-      "id": "HMfDWInyBYM",
-      "titulo": "O MACHADO EVO mais ABSURDO do BLOOD STRIKE! 🔥",
-      "data": "2026-12-17",
-      "es": "El hacha Evo más brutal"
+      "id": "xl_vSok3a9c",
+      "titulo": "COMO PEGAR ATÉ 120 CAIXAS por HORA no MODO ZUMBI do BLOOD STRIKE! 🔥 (POR FAVOR, NÃO ESPALHEM!)",
+      "data": "2026-12-29",
+      "es": "Cómo recoger hasta 120 cajas por hora en el modo zombi"
     }
   ],
   "hud": [
@@ -45,6 +45,12 @@
   ],
   "dicas": [
     {
+      "id": "xl_vSok3a9c",
+      "titulo": "COMO PEGAR ATÉ 120 CAIXAS por HORA no MODO ZUMBI do BLOOD STRIKE! 🔥 (POR FAVOR, NÃO ESPALHEM!)",
+      "data": "2026-12-29",
+      "es": "Cómo recoger hasta 120 cajas por hora en el modo zombi"
+    },
+    {
       "id": "TeIQsJGIp-M",
       "titulo": "COMO FAZER a MOVIMENTAÇÃO da ALONDRA dos TIKTOKERS no BLOOD STRIKE! 🔥 (APRENDA AGORA!)",
       "data": "2026-11-30",
@@ -55,12 +61,6 @@
       "titulo": "O MELHOR APLICATIVO para TREINAR MIRA no MOBILE! 🎯🔥 (MELHORE sua AIM em QUALQUER JOGO!)",
       "data": "2026-11-10",
       "es": "La mejor aplicación para entrenar la puntería en el móvil"
-    },
-    {
-      "id": "9wUIxVWZIlU",
-      "titulo": "COMO TREINAR MIRA no BLOOD STRIKE e MELHORAR sua PRECISÃO! 🎯🔥 (EVOLUA sua AIM!)",
-      "data": "2026-10-31",
-      "es": "Cómo entrenar la puntería y mejorar tu precisión"
     }
   ]
 }
